@@ -58,7 +58,8 @@ Descript will POST the job status (same format as [GET /jobs/{job_id}](#operatio
         name: @"--access-level")
     {
         Description = @"Desired access level for the published share page.
-If omitted, the drive's configured default is used.
+If omitted, a republish keeps the existing page's access, narrowed to what the drive's
+publish settings allow, and a first publish uses the drive's configured default.
 Returns 403 if the requested level is not permitted by the drive's publish settings
 (e.g. requesting `public` when search engine indexing is disabled).
 ",

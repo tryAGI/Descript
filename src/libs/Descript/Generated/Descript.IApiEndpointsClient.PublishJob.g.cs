@@ -114,7 +114,8 @@ namespace Descript
         /// </param>
         /// <param name="accessLevel">
         /// Desired access level for the published share page.<br/>
-        /// If omitted, the drive's configured default is used.<br/>
+        /// If omitted, a republish keeps the existing page's access, narrowed to what the drive's<br/>
+        /// publish settings allow, and a first publish uses the drive's configured default.<br/>
         /// Returns 403 if the requested level is not permitted by the drive's publish settings<br/>
         /// (e.g. requesting `public` when search engine indexing is disabled).
         /// </param>
