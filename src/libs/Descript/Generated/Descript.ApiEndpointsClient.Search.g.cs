@@ -415,7 +415,7 @@ namespace Descript
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // The query is missing or the token is not associated with a drive.
+                            // The query is missing or longer than 160 characters, or the token is not associated with a drive.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;

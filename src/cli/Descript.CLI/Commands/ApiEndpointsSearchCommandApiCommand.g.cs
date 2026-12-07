@@ -11,7 +11,8 @@ internal static partial class ApiEndpointsSearchCommandApiCommand
         name: @"--query")
     {
         Description = @"Search term. Matched against names, contents, and visual matches
-(on drives with the Enterprise plan). Must be non-empty.
+(on drives with the Enterprise plan). Must be non-empty and at most
+160 characters after surrounding whitespace is trimmed.
 ",
         Required = true,
     };
