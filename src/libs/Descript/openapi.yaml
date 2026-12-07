@@ -2636,11 +2636,13 @@ paths:
           name: query
           description: |
             Search term. Matched against names, contents, and visual matches
-            (on drives with the Enterprise plan). Must be non-empty.
+            (on drives with the Enterprise plan). Must be non-empty and at most
+            160 characters after surrounding whitespace is trimmed.
           required: true
           schema:
             type: string
             minLength: 1
+            maxLength: 160
           example: quarterly update
         - in: query
           name: updated_after
@@ -2805,7 +2807,7 @@ paths:
                           name: Ada Lovelace
                         updated_at: '2026-08-12T09:30:00.000Z'
         '400':
-          description: The query is missing or the token is not associated with a drive.
+          description: The query is missing or longer than 160 characters, or the token is not associated with a drive.
           content:
             application/json:
               schema:
