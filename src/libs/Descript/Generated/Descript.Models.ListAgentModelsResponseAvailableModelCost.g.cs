@@ -12,6 +12,10 @@ namespace Descript
         /// <summary>
         ///
         /// </summary>
+        Free,
+        /// <summary>
+        ///
+        /// </summary>
         High,
         /// <summary>
         ///
@@ -35,6 +39,7 @@ namespace Descript
         {
             return value switch
             {
+                ListAgentModelsResponseAvailableModelCost.Free => "free",
                 ListAgentModelsResponseAvailableModelCost.High => "high",
                 ListAgentModelsResponseAvailableModelCost.Low => "low",
                 ListAgentModelsResponseAvailableModelCost.Medium => "medium",
@@ -48,6 +53,7 @@ namespace Descript
         {
             return value switch
             {
+                "free" => ListAgentModelsResponseAvailableModelCost.Free,
                 "high" => ListAgentModelsResponseAvailableModelCost.High,
                 "low" => ListAgentModelsResponseAvailableModelCost.Low,
                 "medium" => ListAgentModelsResponseAvailableModelCost.Medium,

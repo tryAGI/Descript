@@ -28,6 +28,12 @@ namespace Descript
         public required global::Descript.ListAgentModelsResponseAvailableModelCost Cost { get; set; }
 
         /// <summary>
+        /// What sets this model apart, when that isn't clear from its id and cost.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("description")]
+        public string? Description { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -44,15 +50,20 @@ namespace Descript
         /// Relative cost tier for this model.<br/>
         /// Example: high
         /// </param>
+        /// <param name="description">
+        /// What sets this model apart, when that isn't clear from its id and cost.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public ListAgentModelsResponseAvailableModel(
             string id,
-            global::Descript.ListAgentModelsResponseAvailableModelCost cost)
+            global::Descript.ListAgentModelsResponseAvailableModelCost cost,
+            string? description)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Cost = cost;
+            this.Description = description;
         }
 
         /// <summary>

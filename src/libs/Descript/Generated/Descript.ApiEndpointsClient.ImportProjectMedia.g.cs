@@ -447,7 +447,7 @@ namespace Descript
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Payment Required - insufficient media minutes to start the job
+                            // Payment Required - insufficient media minutes or drive storage limit reached
                             if ((int)__response.StatusCode == 402)
                             {
                                 string? __content_402 = null;
