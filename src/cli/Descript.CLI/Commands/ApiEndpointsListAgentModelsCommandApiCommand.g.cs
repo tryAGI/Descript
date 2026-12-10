@@ -48,8 +48,9 @@ is the source of truth — the example below is an abridged illustration, not th
 full list.
 
 Cost tiers are coarse buckets — `low`, `medium`, `high` — useful for showing
-users a relative price/performance signal. Exact pricing is reported per job via
-the `ai_credits_used` field on [GET /jobs/{job_id}](#operation/getJob).
+users a relative price/performance signal. A `free` model doesn't use AI credits on
+the token's drive, up to a daily limit, and is listed only for drives that have it.
+Exact pricing is reported per job via the `ai_credits_used` field on [GET /jobs/{job_id}](#operation/getJob).
 
 When `model` is omitted on `POST /jobs/agent`, the request defaults to `auto`, which
 selects a recommended model for your account. `auto` is a `medium`-cost option. For an

@@ -866,7 +866,7 @@ paths:
                     error: unauthorized
                     message: Missing or invalid authentication token
         '402':
-          description: Payment Required - insufficient media minutes to start the job
+          description: Payment Required - insufficient media minutes or drive storage limit reached
           content:
             application/json:
               schema:
@@ -960,7 +960,7 @@ paths:
         '401':
           description: Unauthorized
         '402':
-          description: Insufficient media minutes
+          description: Insufficient media minutes or drive storage limit reached
         '403':
           description: Forbidden
         '404':
@@ -1291,8 +1291,9 @@ paths:
         full list.
 
         Cost tiers are coarse buckets — `low`, `medium`, `high` — useful for showing
-        users a relative price/performance signal. Exact pricing is reported per job via
-        the `ai_credits_used` field on [GET /jobs/{job_id}](#operation/getJob).
+        users a relative price/performance signal. A `free` model doesn't use AI credits on
+        the token's drive, up to a daily limit, and is listed only for drives that have it.
+        Exact pricing is reported per job via the `ai_credits_used` field on [GET /jobs/{job_id}](#operation/getJob).
 
         When `model` is omitted on `POST /jobs/agent`, the request defaults to `auto`, which
         selects a recommended model for your account. `auto` is a `medium`-cost option. For an
@@ -1328,11 +1329,15 @@ paths:
                         cost:
                           type: string
                           enum:
+                            - free
                             - low
                             - medium
                             - high
                           description: Relative cost tier for this model.
                           example: high
+                        description:
+                          type: string
+                          description: What sets this model apart, when that isn't clear from its id and cost.
                   aliases:
                     type: array
                     description: |
