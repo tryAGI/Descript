@@ -1171,6 +1171,12 @@ paths:
                       immediately, without waiting for the job result. Matches
                       `result.resolved_model` on [GET /jobs/{job_id}](#operation/getJob).
                     example: claude-opus-5.5
+                  model_notice:
+                    type: string
+                    description: |
+                      Present only when this turn runs a different model than the conversation
+                      was on. Says why, and whether the turn uses AI credits. Show it to the user.
+                    example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
                 required:
                   - job_id
                   - drive_id
@@ -4007,6 +4013,12 @@ components:
             Present on jobs submitted via the public API after the model-aliases
             launch; older jobs may omit it.
           example: claude-opus-5.5
+        model_notice:
+          type: string
+          description: |
+            Present only when the turn ran a different model than the conversation was on.
+            Says why, and whether the turn uses AI credits. Show it to the user.
+          example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
         conversation_id:
           type: string
           format: uuid
@@ -4047,6 +4059,12 @@ components:
             the conversation's model. Present on jobs submitted via the public API
             after the model-aliases launch; older jobs may omit it.
           example: claude-opus-5.5
+        model_notice:
+          type: string
+          description: |
+            Present only when the turn ran a different model than the conversation was on.
+            Says why, and whether the turn uses AI credits. Show it to the user.
+          example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
         conversation_id:
           type: string
           format: uuid

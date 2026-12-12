@@ -77,6 +77,15 @@ namespace Descript
         public required string ResolvedModel { get; set; }
 
         /// <summary>
+        /// Present only when this turn runs a different model than the conversation<br/>
+        /// was on. Says why, and whether the turn uses AI credits. Show it to the user.<br/>
+        /// Example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
+        /// </summary>
+        /// <example>This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model_notice")]
+        public string? ModelNotice { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -119,6 +128,11 @@ namespace Descript
         /// Human-readable name of the connected drive (workspace)<br/>
         /// Example: My Team Workspace
         /// </param>
+        /// <param name="modelNotice">
+        /// Present only when this turn runs a different model than the conversation<br/>
+        /// was on. Says why, and whether the turn uses AI credits. Show it to the user.<br/>
+        /// Example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -129,7 +143,8 @@ namespace Descript
             string projectUrl,
             global::System.Guid conversationId,
             string resolvedModel,
-            string? driveName)
+            string? driveName,
+            string? modelNotice)
         {
             this.JobId = jobId;
             this.DriveId = driveId;
@@ -138,6 +153,7 @@ namespace Descript
             this.ProjectUrl = projectUrl ?? throw new global::System.ArgumentNullException(nameof(projectUrl));
             this.ConversationId = conversationId;
             this.ResolvedModel = resolvedModel ?? throw new global::System.ArgumentNullException(nameof(resolvedModel));
+            this.ModelNotice = modelNotice;
         }
 
         /// <summary>
