@@ -64,6 +64,15 @@ namespace Descript
         public string? ResolvedModel { get; set; }
 
         /// <summary>
+        /// Present only when the turn ran a different model than the conversation was on.<br/>
+        /// Says why, and whether the turn uses AI credits. Show it to the user.<br/>
+        /// Example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
+        /// </summary>
+        /// <example>This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("model_notice")]
+        public string? ModelNotice { get; set; }
+
+        /// <summary>
         /// Conversation ID for this agent session. Pass this value as `conversation_id` in a<br/>
         /// subsequent [POST /jobs/agent](#operation/agentEditJob) request to continue the conversation.<br/>
         /// Example: a1b2c3d4-e5f6-7890-abcd-ef1234567890
@@ -109,6 +118,11 @@ namespace Descript
         /// launch; older jobs may omit it.<br/>
         /// Example: claude-opus-5.5
         /// </param>
+        /// <param name="modelNotice">
+        /// Present only when the turn ran a different model than the conversation was on.<br/>
+        /// Says why, and whether the turn uses AI credits. Show it to the user.<br/>
+        /// Example: This conversation was on Underlord Explore, which is no longer available on this drive. This turn runs on the default model and uses AI credits.
+        /// </param>
         /// <param name="conversationId">
         /// Conversation ID for this agent session. Pass this value as `conversation_id` in a<br/>
         /// subsequent [POST /jobs/agent](#operation/agentEditJob) request to continue the conversation.<br/>
@@ -124,6 +138,7 @@ namespace Descript
             int? mediaSecondsUsed,
             int? aiCreditsUsed,
             string? resolvedModel,
+            string? modelNotice,
             global::System.Guid? conversationId)
         {
             this.Status = status;
@@ -132,6 +147,7 @@ namespace Descript
             this.MediaSecondsUsed = mediaSecondsUsed;
             this.AiCreditsUsed = aiCreditsUsed;
             this.ResolvedModel = resolvedModel;
+            this.ModelNotice = modelNotice;
             this.ConversationId = conversationId;
         }
 
