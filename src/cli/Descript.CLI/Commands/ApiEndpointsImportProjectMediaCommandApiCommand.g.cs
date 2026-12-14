@@ -144,6 +144,8 @@ This endpoint can:
 
 Instead of providing a URL, you can upload files directly by specifying `content_type` and `file_size` for a media item. The response will include a signed `upload_url` for each direct upload item. PUT the file bytes to that URL, and the import job will process it automatically. See the [Direct file upload](#tag/Direct-file-upload) guide for a full walkthrough.
 
+When text uploads are enabled for the drive, supported text files go to Project Files. Use direct upload and leave their IDs out of composition clips and sequence tracks. A request that uses an uploaded text file as a clip or track returns `400`.
+
 ### Async Operations
 
 Imports run in the background and return a `job_id`. Monitor progress via the [GET /jobs/{job_id}](#operation/getJob) endpoint.
