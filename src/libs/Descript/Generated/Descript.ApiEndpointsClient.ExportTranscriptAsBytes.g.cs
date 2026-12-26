@@ -1054,6 +1054,70 @@ namespace Descript
         /// an `X-Composition-Id` header identifying the exported composition.
         /// </summary>
         /// <param name="request"></param>
+        /// <param name="destination">The buffer writer the response body is written to without materializing a byte array.</param>
+        /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
+        /// <param name="cancellationToken">The token to cancel the operation with</param>
+        /// <returns>The number of bytes written to <paramref name="destination"/>.</returns>
+        /// <exception cref="global::Descript.ApiException"></exception>
+        public async global::System.Threading.Tasks.Task<long> ExportTranscriptAsBytesWriteToAsync(
+
+            global::Descript.ExportTranscriptRequest request,
+            global::System.Buffers.IBufferWriter<byte> destination,
+            global::Descript.AutoSDKRequestOptions? requestOptions = default,
+            global::System.Threading.CancellationToken cancellationToken = default)
+        {
+            destination = destination ?? throw new global::System.ArgumentNullException(nameof(destination));
+
+            using var __stream = await ExportTranscriptAsBytesAsStreamAsync(
+
+                request: request,
+                requestOptions: requestOptions,
+                cancellationToken: cancellationToken
+            ).ConfigureAwait(false);
+
+            long __written = 0;
+            while (true)
+            {
+                var __memory = destination.GetMemory(8192);
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_0_OR_GREATER
+                var __read = await __stream.ReadAsync(__memory, cancellationToken).ConfigureAwait(false);
+#else
+                var __rented = global::System.Buffers.ArrayPool<byte>.Shared.Rent(__memory.Length);
+                int __read;
+                try
+                {
+                    __read = await __stream.ReadAsync(__rented, 0, __memory.Length, cancellationToken).ConfigureAwait(false);
+                    if (__read > 0)
+                    {
+                        new global::System.ReadOnlySpan<byte>(__rented, 0, __read).CopyTo(__memory.Span);
+                    }
+                }
+                finally
+                {
+                    global::System.Buffers.ArrayPool<byte>.Shared.Return(__rented);
+                }
+#endif
+                if (__read == 0)
+                {
+                    break;
+                }
+
+                destination.Advance(__read);
+                __written += __read;
+            }
+
+            return __written;
+        }
+        /// <summary>
+        /// Export project transcript<br/>
+        /// Export the transcript from a project composition.<br/>
+        /// Supports plain text, Markdown, HTML, RTF, DOCX, and SRT (SubRip subtitle) formats.<br/>
+        /// Options include speaker labels, timecodes, and markers.<br/>
+        /// The response body is the raw transcript file (binary for `docx`,<br/>
+        /// text otherwise) with a `Content-Disposition: attachment` header and<br/>
+        /// an `X-Composition-Id` header identifying the exported composition.
+        /// </summary>
+        /// <param name="request"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::Descript.ApiException"></exception>
